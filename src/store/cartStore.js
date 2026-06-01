@@ -7,21 +7,46 @@ const useCartStore = create(
       cart: [],
 
       addToCart: (product) =>
-        set((state) => ({
-          cart: [...state.cart, product],
-        })),
+        set((state) => {
+          const existing = state.cart.find((item) => item.id === product.id);
 
-      removeFromCart: (index) =>
+          if (existing) {
+            return {
+              cart: state.cart.map((item) =>
+                item.id === product.id
+                  ? { ...item, quantity: item.quantity + 1 }
+                  : item
+              ),
+            };
+          }
+
+          return {
+            cart: [...state.cart, { ...product, quantity: 1 }],
+          };
+        }),
+
+      increaseQuantity: (id) =>
         set((state) => ({
-          cart: state.cart.filter(
-            (_, i) => i !== index
+          cart: state.cart.map((item) =>
+            item.id === id ? { ...item, quantity: item.quantity + 1 } : item
           ),
         })),
 
-      clearCart: () =>
-        set({
-          cart: [],
-        }),
+      decreaseQuantity: (id) =>
+        set((state) => ({
+          cart: state.cart
+            .map((item) =>
+              item.id === id ? { ...item, quantity: item.quantity - 1 } : item
+            )
+            .filter((item) => item.quantity > 0),
+        })),
+
+      removeFromCart: (id) =>
+        set((state) => ({
+          cart: state.cart.filter((item) => item.id !== id),
+        })),
+
+      clearCart: () => set({ cart: [] }),
     }),
     {
       name: "constructcraft-cart",
