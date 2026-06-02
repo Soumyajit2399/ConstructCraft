@@ -5,6 +5,7 @@ import supabase from "../services/supabase";
 function Login() {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [otp, setOtp] = useState("");
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -34,6 +35,27 @@ function Login() {
     setSent(true);
   };
 
+  const verifyOtp = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const { error } = await supabase.auth.verifyOtp({
+      email,
+      token: otp,
+      type: "email",
+    });
+
+    setLoading(false);
+
+    if (error) {
+      alert(error.message);
+      return;
+    }
+
+    alert("Login successful!");
+    navigate("/");
+  };
+
   return (
     <div className="min-h-screen pt-28 px-6 pb-16 bg-gradient-to-br from-slate-950 via-slate-900 to-orange-950 text-white">
       <div className="max-w-md mx-auto bg-white/10 backdrop-blur-2xl border border-white/20 p-8 rounded-[2rem] shadow-2xl">
@@ -42,7 +64,7 @@ function Login() {
         </h1>
 
         <p className="text-gray-300 mb-8">
-          Login using your email OTP / magic link.
+          Login using your email OTP.
         </p>
 
         {!sent ? (
@@ -68,34 +90,56 @@ function Login() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-orange-500 py-4 rounded-xl font-bold hover:bg-orange-600 transition"
+              className="w-full bg-orange-500 py-4 rounded-xl font-bold hover:bg-orange-600 transition disabled:opacity-60"
             >
               {loading ? "Sending..." : "Send Login OTP"}
             </button>
           </form>
         ) : (
-          <div className="text-center">
-            <div className="text-6xl mb-4">📧</div>
+          <form onSubmit={verifyOtp} className="text-center">
+            <div className="text-5xl mb-4">OTP</div>
 
             <h2 className="text-2xl font-bold text-orange-400">
-              Check Your Email
+              Enter Email OTP
             </h2>
 
             <p className="text-gray-300 mt-4">
-              We sent a login link / OTP to:
+              We sent a login OTP to:
             </p>
 
             <p className="font-bold mt-2">
               {email}
             </p>
 
+            <input
+              type="text"
+              inputMode="numeric"
+              placeholder="Enter OTP"
+              className="w-full bg-white/90 text-black p-4 rounded-xl mt-6 mb-4 text-center tracking-widest"
+              value={otp}
+              onChange={(e) => setOtp(e.target.value)}
+              required
+            />
+
             <button
-              onClick={() => navigate("/")}
-              className="mt-6 bg-orange-500 px-6 py-3 rounded-xl font-bold"
+              type="submit"
+              disabled={loading}
+              className="w-full bg-orange-500 py-4 rounded-xl font-bold hover:bg-orange-600 transition disabled:opacity-60"
             >
-              Go Home
+              {loading ? "Verifying..." : "Verify OTP"}
             </button>
-          </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSent(false);
+                setOtp("");
+              }}
+              className="mt-4 text-orange-300 font-bold"
+            >
+              Change Email
+            </button>
+          </form>
         )}
       </div>
     </div>

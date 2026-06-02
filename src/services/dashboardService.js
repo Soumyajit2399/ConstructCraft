@@ -1,25 +1,24 @@
-import supabase from "./supabase";
+import apiClient from "./apiClient";
 
 export const getDashboardStats = async () => {
+  try {
+    const [ordersRes, buildersRes, productsRes] = await Promise.all([
+      apiClient.get("/orders"),
+      apiClient.get("/builders"),
+      apiClient.get("/products"),
+    ]);
 
-  const { count: orderCount } =
-    await supabase
-      .from("orders")
-      .select("*", { count: "exact", head: true });
-
-  const { count: builderCount } =
-    await supabase
-      .from("builders")
-      .select("*", { count: "exact", head: true });
-
-  const { count: productCount } =
-    await supabase
-      .from("products")
-      .select("*", { count: "exact", head: true });
-
-  return {
-    orderCount: orderCount || 0,
-    builderCount: builderCount || 0,
-    productCount: productCount || 0,
-  };
+    return {
+      orderCount: ordersRes.data?.length || 0,
+      builderCount: buildersRes.data?.length || 0,
+      productCount: productsRes.data?.length || 0,
+    };
+  } catch (error) {
+    console.error("Error fetching dashboard stats:", error);
+    return {
+      orderCount: 0,
+      builderCount: 0,
+      productCount: 0,
+    };
+  }
 };
