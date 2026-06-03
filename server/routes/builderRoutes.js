@@ -4,6 +4,7 @@ import adminAuth from "../middleware/adminAuth.js";
 
 const router = express.Router();
 
+<<<<<<< HEAD
 // GET all builders
 router.get("/", async (req, res) => {
   try {
@@ -114,3 +115,41 @@ router.delete("/:id", adminAuth, async (req, res) => {
 });
 
 export default router;
+=======
+router.get("/", async (req, res) => {
+  const { data, error } = await supabase
+    .from("builders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) return res.status(500).json({ message: error.message });
+
+  res.json(data);
+});
+
+router.patch("/:id/approve", adminAuth, async (req, res) => {
+  const { data, error } = await supabase
+    .from("builders")
+    .update({ status: "Approved" })
+    .eq("id", req.params.id)
+    .select();
+
+  if (error) return res.status(500).json({ message: error.message });
+
+  res.json(data);
+});
+
+router.patch("/:id/reject", adminAuth, async (req, res) => {
+  const { data, error } = await supabase
+    .from("builders")
+    .update({ status: "Rejected" })
+    .eq("id", req.params.id)
+    .select();
+
+  if (error) return res.status(500).json({ message: error.message });
+
+  res.json(data);
+});
+
+export default router;
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix)

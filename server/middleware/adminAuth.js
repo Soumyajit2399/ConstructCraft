@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { getAdminSession } from "../utils/adminSessions.js";
 
 // Admin authentication middleware
@@ -29,3 +30,29 @@ const adminAuth = (req, res, next) => {
 };
 
 export default adminAuth;
+=======
+import jwt from "jsonwebtoken";
+
+const adminAuth = (req, res, next) => {
+  try {
+    const token = req.headers.authorization?.split(" ")[1];
+
+    if (!token) {
+      return res.status(401).json({ message: "Admin token missing" });
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+    if (decoded.role !== "admin") {
+      return res.status(403).json({ message: "Admin access denied" });
+    }
+
+    req.admin = decoded;
+    next();
+  } catch {
+    return res.status(401).json({ message: "Invalid admin token" });
+  }
+};
+
+export default adminAuth;
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix)

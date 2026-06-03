@@ -1,4 +1,5 @@
 import express from "express";
+<<<<<<< HEAD
 import supabase from "../config/supabase.js";
 import { createAdminSession } from "../utils/adminSessions.js";
 
@@ -8,10 +9,19 @@ const adminOtpStore = new Map();
 const createOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
 
 // Admin Login Route
+=======
+import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
+import supabase from "../config/supabase.js";
+
+const router = express.Router();
+
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix)
 router.post("/admin-login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
+<<<<<<< HEAD
     if (!email || !password) {
       return res.status(400).json({ error: "Email and password required" });
     }
@@ -19,11 +29,15 @@ router.post("/admin-login", async (req, res) => {
     // For demo purposes: Check admin credentials against Supabase
     // In production, use proper password hashing with bcrypt
     const { data: adminUser, error } = await supabase
+=======
+    const { data: admin, error } = await supabase
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix)
       .from("admins")
       .select("*")
       .eq("email", email)
       .single();
 
+<<<<<<< HEAD
     if (error || !adminUser) {
       return res.status(401).json({ error: "Invalid email or password" });
     }
@@ -141,3 +155,41 @@ router.post("/logout", (req, res) => {
 });
 
 export default router;
+=======
+    if (error || !admin) {
+      return res.status(401).json({ message: "Invalid email or password" });
+    }
+
+    const isMatch = await bcrypt.compare(password, admin.password);
+
+    if (!isMatch) {
+      return res.status(401).json({ message: "Invalid email or password" });
+    }
+
+    const token = jwt.sign(
+      {
+        id: admin.id,
+        email: admin.email,
+        role: "admin",
+      },
+      process.env.JWT_SECRET,
+      { expiresIn: "1d" }
+    );
+
+    res.json({
+      message: "Admin login successful",
+      token,
+      admin: {
+        id: admin.id,
+        name: admin.name,
+        email: admin.email,
+        role: admin.role,
+      },
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Admin login failed" });
+  }
+});
+
+export default router;
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix)

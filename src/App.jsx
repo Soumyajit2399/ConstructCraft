@@ -21,6 +21,15 @@ import Feedback from "./pages/Feedback";
 import NotFound from "./pages/NotFound";
 import AdminLogin from "./pages/AdminLogin";
 import OrderSuccess from "./pages/OrderSuccess";
+<<<<<<< HEAD:src/App.jsx
+=======
+import ProtectedRoute from "./components/ProtectedRoute";
+import AdminProtectedRoute from "./components/AdminProtectedRoute";
+import Profile from "./pages/Profile";
+import Orders from "./pages/Orders";
+import AdminOrders from "./pages/AdminOrders";
+import AdminBuilders from "./pages/AdminBuilders";
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix):client/src/App.jsx
 
 function App() {
   return (
@@ -34,8 +43,86 @@ function App() {
         <Route path="/cart" element={<Cart />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+<<<<<<< HEAD:src/App.jsx
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/admin" element={<Admin />} />
+=======
+        <Route path="/admin-login" element={<AdminLogin />} />
+        <Route path="/order-success" element={<OrderSuccess />} />
+
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/dashboard/orders"
+          element={
+            <ProtectedRoute>
+              <Orders />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/tracker"
+          element={
+            <ProtectedRoute>
+              <ProjectTracker />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/checkout"
+          element={
+            <ProtectedRoute>
+              <Checkout />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin"
+          element={
+            <AdminProtectedRoute>
+              <Admin />
+            </AdminProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin-orders"
+          element={
+            <AdminProtectedRoute>
+              <AdminOrders />
+            </AdminProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin-builders"
+          element={
+            <AdminProtectedRoute>
+              <AdminBuilders />
+            </AdminProtectedRoute>
+          }
+        />
+
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix):client/src/App.jsx
         <Route path="/contact" element={<Contact />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/rates" element={<MaterialRates />} />
@@ -45,8 +132,11 @@ function App() {
         <Route path="/invoice" element={<Invoice />} />
         <Route path="/feedback" element={<Feedback />} />
         <Route path="*" element={<NotFound />} />
+<<<<<<< HEAD:src/App.jsx
         <Route path="/admin-login" element={<AdminLogin />} />
         <Route path="/order-success" element={<OrderSuccess />} />
+=======
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix):client/src/App.jsx
       </Routes>
     </BrowserRouter>
   );

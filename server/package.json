@@ -1,8 +1,13 @@
 {
-  "name": "server",
+  "name": "constructcraft-server",
   "version": "1.0.0",
+<<<<<<< HEAD
   "description": "",
   "main": "index.js",
+=======
+  "type": "module",
+  "main": "server.js",
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix)
   "scripts": {
     "dev": "nodemon server.js",
     "start": "node server.js"
@@ -12,14 +17,24 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+<<<<<<< HEAD
     "@supabase/supabase-js": "^2.106.2",
     "axios": "^1.16.1",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "mongoose": "^9.6.3"
+=======
+    "@supabase/supabase-js": "^2.75.0",
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "razorpay": "^2.9.6"
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix)
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.10"
   }
 }

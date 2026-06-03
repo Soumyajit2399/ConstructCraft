@@ -1,4 +1,5 @@
 import express from "express";
+<<<<<<< HEAD
 import supabase from "../config/supabase.js";
 
 const router = express.Router();
@@ -120,3 +121,58 @@ router.delete("/:id", async (req, res) => {
 });
 
 export default router;
+=======
+import Razorpay from "razorpay";
+import supabase from "../config/supabase.js";
+import adminAuth from "../middleware/adminAuth.js";
+
+const router = express.Router();
+
+const razorpay = new Razorpay({
+  key_id: process.env.RAZORPAY_KEY_ID,
+  key_secret: process.env.RAZORPAY_KEY_SECRET,
+});
+
+router.post("/create-razorpay-order", async (req, res) => {
+  try {
+    const { amount } = req.body;
+
+    const order = await razorpay.orders.create({
+      amount: Math.round(amount * 100),
+      currency: "INR",
+      receipt: `receipt_${Date.now()}`,
+    });
+
+    res.json(order);
+  } catch {
+    res.status(500).json({ message: "Failed to create Razorpay order" });
+  }
+});
+
+router.get("/admin/all", adminAuth, async (req, res) => {
+  const { data, error } = await supabase
+    .from("orders")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) return res.status(500).json({ message: error.message });
+
+  res.json(data);
+});
+
+router.patch("/admin/:id/status", adminAuth, async (req, res) => {
+  const { status } = req.body;
+
+  const { data, error } = await supabase
+    .from("orders")
+    .update({ status })
+    .eq("id", req.params.id)
+    .select();
+
+  if (error) return res.status(500).json({ message: error.message });
+
+  res.json(data);
+});
+
+export default router;
+>>>>>>> 4127b1f (Dashboard navigation fix, admin dashboard updates, builders route fix)
